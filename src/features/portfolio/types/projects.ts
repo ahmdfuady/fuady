@@ -36,7 +36,7 @@ export type Project = {
   seoDescription?: string
   /** Concise SEO title (50-60 chars max). Falls back to title when omitted. */
   seoTitle?: string
-  year: "2025" | "2026"
+  year: "2024" | "2025" | "2026"
   /** Local image URL under /public used in cards and case-study hero. */
   image: string
   /** Optional monochrome icon/logo URL under /public shown beside the project in the portfolio list. Rendered in black & white. */

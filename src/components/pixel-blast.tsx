@@ -62,6 +62,15 @@ void main() {
 }
 `
 
+const WEBGL2_VERTEX_SHADER_SOURCE = `#version 300 es
+precision highp float;
+${VERTEX_SHADER_SOURCE.replace("attribute", "in")}`
+
+const WEBGL2_FRAGMENT_SHADER_SOURCE = `#version 300 es
+precision highp float;
+out vec4 fragmentColor;
+${FRAGMENT_SHADER_SOURCE.replace("gl_FragColor", "fragmentColor")}`
+
 function parseHexOrCssColor(colorStr: string): [number, number, number] {
   const trimmed = colorStr.trim()
   if (trimmed.startsWith("#")) {
@@ -90,7 +99,7 @@ export function PixelBlast({
   pixelSize = 7,
   patternScale = 2,
   patternDensity = 0.78,
-  speed = 0.35,
+  speed = 2.0,
   opacity,
   onReady,
 }: PixelBlastProps) {
@@ -107,19 +116,235 @@ export function PixelBlast({
       "(prefers-reduced-motion: reduce)"
     ).matches
 
-    const gl =
-      (canvas.getContext("webgl2", {
-        alpha: true,
-        antialias: false,
-        powerPreference: "low-power",
-      }) as WebGL2RenderingContext | null) ||
-      (canvas.getContext("webgl", {
-        alpha: true,
-        antialias: false,
-        powerPreference: "low-power",
-      }) as WebGLRenderingContext | null)
+    const getIsDark = () => {
+      if (resolvedTheme === "dark") return true
+      if (resolvedTheme === "light") return false
+      return document.documentElement.classList.contains("dark")
+    }
 
-    if (!gl) return
+    const getColorRgb = (): [number, number, number] => {
+      if (color) return parseHexOrCssColor(color)
+      return getIsDark() ? [0.8, 0.8, 0.80] : [0.12, 0.15, 0.2]
+    }
+
+    const getOpacity = (): number => {
+      if (opacity !== undefined) return opacity
+      return getIsDark() ? 0.38 : 0.72
+    }
+
+    const webgl2 = canvas.getContext("webgl2", {
+      alpha: true,
+      antialias: false,
+      powerPreference: "low-power",
+    })
+    const gl =
+      webgl2 ||
+      canvas.getContext("webgl", {
+        alpha: true,
+        antialias: false,
+        powerPreference: "low-power",
+      })
+
+    if (!gl) {
+      const context = canvas.getContext("2d")
+      if (!context) {
+        console.error(
+          "PixelBlast could not create a WebGL or 2D canvas context."
+        )
+        return
+      }
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25)
+      const hash = (x: number, y: number) => {
+        const value = Math.sin(x * 127.1 + y * 311.7) * 43758.5453
+        return value - Math.floor(value)
+      }
+      const smoothstep = (edge0: number, edge1: number, value: number) => {
+        const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)))
+        return t * t * (3 - 2 * t)
+      }
+      const noise = (x: number, y: number) => {
+        const ix = Math.floor(x)
+        const iy = Math.floor(y)
+        const fx = x - ix
+        const fy = y - iy
+        const sx = fx * fx * (3 - 2 * fx)
+        const sy = fy * fy * (3 - 2 * fy)
+        const top = hash(ix, iy) * (1 - sx) + hash(ix + 1, iy) * sx
+        const bottom = hash(ix, iy + 1) * (1 - sx) + hash(ix + 1, iy + 1) * sx
+        return top * (1 - sy) + bottom * sy
+      }
+
+      const FRAME_DURATION = 1000 / 20
+      const VSYNC_BUDGET_MS = 6
+      let animationFrameId = 0
+      let frameTimerId = 0
+      let nextFrameAt = 0
+      let lastTimestamp = 0
+      let accumulatedTime = 0
+      let isTransitioning =
+        document.documentElement.hasAttribute("data-page-transitioning") ||
+        document.documentElement.hasAttribute("data-theme-transition") ||
+        document.documentElement.hasAttribute("data-modal-open")
+
+      const drawFallback = (time = 0) => {
+        const width = container.clientWidth || window.innerWidth || 1
+        const height = container.clientHeight || window.innerHeight || 1
+        const canvasWidth = Math.floor(width * dpr)
+        const canvasHeight = Math.floor(height * dpr)
+        if (canvas.width !== canvasWidth || canvas.height !== canvasHeight) {
+          canvas.width = canvasWidth
+          canvas.height = canvasHeight
+        }
+        canvas.style.width = `${width}px`
+        canvas.style.height = `${height}px`
+        context.setTransform(dpr, 0, 0, dpr, 0, 0)
+        context.clearRect(0, 0, width, height)
+
+        const cellSize = pixelSize / dpr
+        const columns = Math.ceil(canvas.width / pixelSize)
+        const rows = Math.ceil(canvas.height / pixelSize)
+        const dotSize = getIsDark() ? 0.17 : 0.22
+        const [r, g, b] = getColorRgb().map((value) => Math.round(value * 255))
+        const fillOpacity = getOpacity()
+        context.fillStyle = `rgb(${r}, ${g}, ${b})`
+
+        for (let row = 0; row < rows; row += 1) {
+          for (let column = 0; column < columns; column += 1) {
+            const uvX = (column * pixelSize) / canvas.width
+            const uvY = ((rows - row - 1) * pixelSize) / canvas.height
+            const field = noise(
+              uvX * patternScale * 10 + time * 0.06,
+              uvY * patternScale * 10 - time * 0.04
+            )
+            const density = smoothstep(0.34, 0.72, field) * patternDensity
+            if (hash(column, rows - row - 1) < 1 - density) continue
+
+            const edge = smoothstep(
+              0,
+              0.12,
+              Math.min(uvX, uvY, 1 - uvX, 1 - uvY)
+            )
+            context.globalAlpha = edge * fillOpacity
+            context.fillRect(
+              column * cellSize + cellSize * (0.5 - dotSize),
+              row * cellSize + cellSize * (0.5 - dotSize),
+              cellSize * dotSize * 2,
+              cellSize * dotSize * 2
+            )
+          }
+        }
+        context.globalAlpha = 1
+      }
+
+      const stopAnimation = () => {
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId)
+          animationFrameId = 0
+        }
+        if (frameTimerId) {
+          window.clearTimeout(frameTimerId)
+          frameTimerId = 0
+        }
+        lastTimestamp = 0
+      }
+
+      const scheduleFrame = () => {
+        const delay = Math.max(
+          0,
+          nextFrameAt - performance.now() - VSYNC_BUDGET_MS
+        )
+        frameTimerId = window.setTimeout(() => {
+          frameTimerId = 0
+          animationFrameId = requestAnimationFrame(loop)
+        }, delay)
+      }
+
+      const loop = (timestamp: number) => {
+        animationFrameId = 0
+        if (
+          isTransitioning ||
+          document.hidden ||
+          document.documentElement.hasAttribute("data-modal-open")
+        ) {
+          return
+        }
+
+        if (lastTimestamp) {
+          accumulatedTime += Math.min(timestamp - lastTimestamp, 50) / 1000
+        }
+        lastTimestamp = timestamp
+        drawFallback(accumulatedTime * speed)
+        nextFrameAt = Math.max(performance.now(), nextFrameAt) + FRAME_DURATION
+        scheduleFrame()
+      }
+
+      const startAnimation = () => {
+        if (
+          !animationFrameId &&
+          !frameTimerId &&
+          !reducedMotion &&
+          !isTransitioning &&
+          !document.hidden &&
+          !document.documentElement.hasAttribute("data-modal-open")
+        ) {
+          nextFrameAt = performance.now()
+          scheduleFrame()
+        }
+      }
+
+      const resize = () => {
+        drawFallback(accumulatedTime * speed)
+        startAnimation()
+      }
+
+      const handleTransitionState = () => {
+        isTransitioning =
+          document.documentElement.hasAttribute("data-page-transitioning") ||
+          document.documentElement.hasAttribute("data-theme-transition") ||
+          document.documentElement.hasAttribute("data-modal-open")
+        if (isTransitioning) stopAnimation()
+        else startAnimation()
+      }
+
+      const handleVisibility = () => {
+        if (document.hidden) stopAnimation()
+        else startAnimation()
+      }
+
+      const resizeObserver = new ResizeObserver(resize)
+      const themeObserver = new MutationObserver(() =>
+        drawFallback(accumulatedTime * speed)
+      )
+      const transitionObserver = new MutationObserver(handleTransitionState)
+      resizeObserver.observe(container)
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+      })
+      transitionObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: [
+          "data-page-transitioning",
+          "data-theme-transition",
+          "data-modal-open",
+        ],
+      })
+      document.addEventListener("visibilitychange", handleVisibility)
+      window.addEventListener("resize", resize, { passive: true })
+      drawFallback()
+      startAnimation()
+      onReady?.()
+
+      return () => {
+        stopAnimation()
+        resizeObserver.disconnect()
+        themeObserver.disconnect()
+        transitionObserver.disconnect()
+        document.removeEventListener("visibilitychange", handleVisibility)
+        window.removeEventListener("resize", resize)
+      }
+    }
 
     const compileShader = (type: number, src: string) => {
       const shader = gl.createShader(type)
@@ -127,14 +352,24 @@ export function PixelBlast({
       gl.shaderSource(shader, src)
       gl.compileShader(shader)
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.error(
+          "PixelBlast shader compilation failed:",
+          gl.getShaderInfoLog(shader)
+        )
         gl.deleteShader(shader)
         return null
       }
       return shader
     }
 
-    const vertShader = compileShader(gl.VERTEX_SHADER, VERTEX_SHADER_SOURCE)
-    const fragShader = compileShader(gl.FRAGMENT_SHADER, FRAGMENT_SHADER_SOURCE)
+    const vertShader = compileShader(
+      gl.VERTEX_SHADER,
+      webgl2 ? WEBGL2_VERTEX_SHADER_SOURCE : VERTEX_SHADER_SOURCE
+    )
+    const fragShader = compileShader(
+      gl.FRAGMENT_SHADER,
+      webgl2 ? WEBGL2_FRAGMENT_SHADER_SOURCE : FRAGMENT_SHADER_SOURCE
+    )
     if (!vertShader || !fragShader) return
 
     const program = gl.createProgram()
@@ -144,13 +379,16 @@ export function PixelBlast({
     gl.attachShader(program, fragShader)
     gl.linkProgram(program)
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.error(
+        "PixelBlast program linking failed:",
+        gl.getProgramInfoLog(program)
+      )
       gl.deleteProgram(program)
       return
     }
 
     gl.useProgram(program)
 
-    // Full-screen quad positions (two triangles covering clip space)
     const positionBuffer = gl.createBuffer()
     gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer)
     const positions = new Float32Array([
@@ -176,36 +414,11 @@ export function PixelBlast({
 
     const dpr = Math.min(window.devicePixelRatio || 1, 1.25)
 
-    const getIsDark = () => {
-      if (resolvedTheme === "dark") return true
-      if (resolvedTheme === "light") return false
-      return document.documentElement.classList.contains("dark")
-    }
-
-    const getColorRgb = (): [number, number, number] => {
-      if (color) return parseHexOrCssColor(color)
-      const isDark = getIsDark()
-      // Dark mode: cool light cyan-gray
-      // Light mode: rich charcoal-slate with strong contrast
-      return isDark ? [0.65, 0.65, 0.7] : [0.12, 0.15, 0.2]
-    }
-
-    const getOpacity = (): number => {
-      if (opacity !== undefined) return opacity
-      const isDark = getIsDark()
-      // Keep the light-mode gutter pattern readable against the pale surface.
-      return isDark ? 0.38 : 0.72
-    }
-
     const getDotSize = (): number => {
       const isDark = getIsDark()
-      // In light mode, provide a slightly crisper, larger dot shape
       return isDark ? 0.17 : 0.22
     }
 
-    // These three only change when the theme does, and a MutationObserver below
-    // already watches for exactly that. Reading `classList` from inside the
-    // frame loop meant three DOM reads every frame, forever.
     let colorRgb = getColorRgb()
     let currentOpacity = getOpacity()
     let currentDotSize = getDotSize()
@@ -229,15 +442,12 @@ export function PixelBlast({
     let isPageLoaded =
       typeof document !== "undefined" && document.readyState === "complete"
 
-    const isMobileScreen = () => window.innerWidth < 640
-
     const render = (time?: number) => {
       if (
         !isIntersecting ||
         isTransitioning ||
         document.hidden ||
-        document.documentElement.hasAttribute("data-modal-open") ||
-        isMobileScreen()
+        document.documentElement.hasAttribute("data-modal-open")
       ) {
         return
       }
@@ -279,17 +489,11 @@ export function PixelBlast({
       lastTimestamp = 0
     }
 
-    // The shader is drawn at ~30fps. Asking for an animation frame on every
-    // display refresh and then discarding most of them meant waking the main
-    // thread 120-240 times a second to do nothing; on a 144Hz screen four out
-    // of five callbacks were thrown away. The next frame is now scheduled for
-    // when it is actually due. Animation speed is unaffected because the
-    // shader advances on measured elapsed time, not on frame count.
     const scheduleFrame = () => {
-      // Fire the timer a vsync early: `requestAnimationFrame` still has to
-      // wait for the next display refresh after it, and without this the
-      // extra wait dragged the effective rate down to ~25fps.
-      const delay = Math.max(0, nextFrameAt - performance.now() - VSYNC_BUDGET_MS)
+      const delay = Math.max(
+        0,
+        nextFrameAt - performance.now() - VSYNC_BUDGET_MS
+      )
       frameTimerId = window.setTimeout(() => {
         frameTimerId = 0
         animFrameId = requestAnimationFrame(loop)
@@ -302,8 +506,7 @@ export function PixelBlast({
         !isIntersecting ||
         isTransitioning ||
         document.hidden ||
-        document.documentElement.hasAttribute("data-modal-open") ||
-        isMobileScreen()
+        document.documentElement.hasAttribute("data-modal-open")
       ) {
         return
       }
@@ -321,7 +524,6 @@ export function PixelBlast({
         isIntersecting &&
         !isTransitioning &&
         !document.hidden &&
-        !isMobileScreen() &&
         isPageLoaded
       ) {
         nextFrameAt = performance.now()
@@ -330,11 +532,6 @@ export function PixelBlast({
     }
 
     const resize = () => {
-      if (isMobileScreen()) {
-        stopAnimation()
-        return
-      }
-
       const width = container.clientWidth || window.innerWidth || 1
       const height = container.clientHeight || window.innerHeight || 1
       canvas.width = Math.floor(width * dpr)
@@ -342,7 +539,12 @@ export function PixelBlast({
       canvas.style.width = `${width}px`
       canvas.style.height = `${height}px`
       render()
-      if (!reducedMotion && isIntersecting && !document.hidden && isPageLoaded) {
+      if (
+        !reducedMotion &&
+        isIntersecting &&
+        !document.hidden &&
+        isPageLoaded
+      ) {
         startAnimation()
       }
     }
@@ -377,7 +579,6 @@ export function PixelBlast({
       else if (isPageLoaded) startAnimation()
     }
 
-    // Paint initial static frame immediately
     resize()
     render()
 
@@ -402,14 +603,13 @@ export function PixelBlast({
 
     const handlePageLoad = () => {
       isPageLoaded = true
-      if (!reducedMotion && !isMobileScreen()) {
+      if (!reducedMotion) {
         startAnimation()
       }
     }
 
     if (!isPageLoaded) {
       window.addEventListener("load", handlePageLoad, { once: true })
-      // Fallback in case load already fired or takes too long
       const timer = window.setTimeout(handlePageLoad, 1500)
       onReady?.()
 
@@ -465,7 +665,7 @@ export function PixelBlast({
     <div
       ref={containerRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 -z-10 hidden overflow-hidden select-none sm:block ${className}`}
+      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden select-none ${className}`}
     >
       <canvas ref={canvasRef} className="block size-full" />
     </div>

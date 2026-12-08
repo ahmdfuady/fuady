@@ -19,24 +19,6 @@ const COLLABORATION: Record<string, ProjectCollaboration> = {
       "Mengonfigurasi build pipeline Vite dan men-deploy aplikasi web produksi ke Vercel.",
     ],
   },
-  "spotify-social-redesign": {
-    ownership: "Individual project",
-    ownershipId: "Proyek Individu",
-    label: "Individual",
-    team: "Solo project",
-    role: "UI/UX Designer & Prototyper",
-    roleId: "Desainer UI/UX & Prototyper",
-    contributions: [
-      "Conducted Human-Centered Design (HCD) analysis to identify friction when sharing songs across external apps.",
-      "Designed mobile interfaces for Home, Search, Library, Genre Communities, and in-app personal song sharing chat.",
-      "Built an interactive high-fidelity prototype in Figma.",
-    ],
-    contributionsId: [
-      "Melakukan analisis Human-Centered Design (HCD) untuk mengidentifikasi hambatan saat berbagi lagu melalui aplikasi eksternal.",
-      "Merancang antarmuka mobile untuk Home, Search, Library, Komunitas Genre, dan fitur chat personal berbagi lagu di dalam aplikasi.",
-      "Membangun prototipe interaktif high-fidelity di Figma.",
-    ],
-  },
   "mechanic-pro-erp": {
     ownership: "Individual project",
     ownershipId: "Proyek Individu",
@@ -53,6 +35,24 @@ const COLLABORATION: Record<string, ProjectCollaboration> = {
       "Mengonfigurasi alur kerja teknis end-to-end untuk Inspeksi Mobil Bekas (Used Car Inspection), Car Hunting (TCM), dan Pengiriman Kendaraan (Vehicle Delivery) di Odoo.",
       "Menyesuaikan tampilan form, field pilihan, tahapan (stages), dan transisi otomatis menggunakan Odoo Studio.",
       "Mengintegrasikan modul Project, Field Service, dan Quality Control untuk menstandarkan serah terima operasional.",
+    ],
+  },
+  "spotify-social-redesign": {
+    ownership: "Individual project",
+    ownershipId: "Proyek Individu",
+    label: "Individual",
+    team: "Solo project",
+    role: "UI/UX Designer & Prototyper",
+    roleId: "Desainer UI/UX & Prototyper",
+    contributions: [
+      "Conducted Human-Centered Design (HCD) analysis to identify friction when sharing songs across external apps.",
+      "Designed mobile interfaces for Home, Search, Library, Genre Communities, and in-app personal song sharing chat.",
+      "Built an interactive high-fidelity prototype in Figma.",
+    ],
+    contributionsId: [
+      "Melakukan analisis Human-Centered Design (HCD) untuk mengidentifikasi hambatan saat berbagi lagu melalui aplikasi eksternal.",
+      "Merancang antarmuka mobile untuk Home, Search, Library, Komunitas Genre, dan fitur chat personal berbagi lagu di dalam aplikasi.",
+      "Membangun prototipe interaktif high-fidelity di Figma.",
     ],
   },
 }
@@ -110,56 +110,6 @@ export const PROJECTS: Project[] = [
     collaboration: COLLABORATION.kasbonku,
   },
   {
-    id: "spotify-social-redesign",
-    title: "Spotify Redesign - Personal Song Sharing & Community",
-    seoTitle: "Spotify UI/UX Redesign - Social Song Sharing | Ahmad Fuady",
-    category: "UI/UX Design",
-    categoryId: "Desain UI/UX",
-    tagline:
-      "A Human-Centered Design (HCD) mobile redesign of Spotify that introduces an in-app personal chat and genre-based community experience for seamless music sharing.",
-    taglineId:
-      "Redesain antarmuka mobile Spotify berbasis Human-Centered Design (HCD) yang menambahkan fitur chat personal dan komunitas berbasis genre untuk berbagi lagu secara langsung.",
-    seoDescription:
-      "Redesigned the Spotify mobile experience in Figma with in-app personal song sharing chat and genre communities.",
-    year: "2026",
-    image: "/projects/spotify-redesign.jpg",
-    period: { start: "2026" },
-    link: "https://www.figma.com/proto/xabKAWE09doRYDKL7tsBam/project-HCD?node-id=3-3&p=f&t=GyKelNENkxFEcLGB-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=16%3A2",
-    links: {
-      live: "https://www.figma.com/proto/xabKAWE09doRYDKL7tsBam/project-HCD?node-id=3-3&p=f&t=GyKelNENkxFEcLGB-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=16%3A2",
-      repo: "",
-    },
-    skills: [
-      "Figma",
-      "UI/UX Design",
-      "Human-Centered Design",
-      "Wireframing",
-      "Interactive Prototyping",
-    ],
-    coverSkills: ["Figma", "UI/UX Design", "Prototyping"],
-    features: [
-      "In-app personal chat enabling users to send, preview, and discuss tracks directly without leaving Spotify.",
-      "Genre-based Community hub (Rock, Pop, Hip-Hop, R&B, Jazz, EDM, K-Pop) for discovering shared recommendations.",
-      "Streamlined Home, Search, and Your Library navigation with quick category filters (All, Music, Podcasts).",
-      "Interactive high-fidelity Figma prototype covering onboarding, browsing, community threads, and direct song sharing.",
-    ],
-    featuresId: [
-      "Fitur chat personal di dalam aplikasi yang memudahkan pengguna mengirim, memutar pratinjau, dan mendiskusikan lagu tanpa keluar dari Spotify.",
-      "Hub Komunitas berbasis genre (Rock, Pop, Hip-Hop, R&B, Jazz, EDM, K-Pop) untuk menemukan rekomendasi lagu bersama.",
-      "Navigasi Home, Search, dan Your Library yang dirapikan dengan filter kategori cepat (All, Music, Podcasts).",
-      "Prototipe interaktif high-fidelity di Figma yang mencakup alur onboarding, eksplorasi, komunitas, dan berbagi lagu langsung.",
-    ],
-    impact: [
-      "Eliminates the friction of copying links to external messaging apps just to share a song with friends.",
-      "Increases music discovery through social interactions and genre-focused communities.",
-    ],
-    impactId: [
-      "Menghilangkan hambatan menyalin tautan ke aplikasi chat eksternal hanya untuk berbagi lagu dengan teman.",
-      "Meningkatkan eksplorasi musik melalui interaksi sosial dan komunitas berdasarkan genre favorit.",
-    ],
-    collaboration: COLLABORATION["spotify-social-redesign"],
-  },
-  {
     id: "mechanic-pro-erp",
     title: "Mechanic Pro - Automotive Operations ERP Prototype",
     seoTitle: "Mechanic Pro - Odoo ERP Prototype | Ahmad Fuady",
@@ -171,9 +121,9 @@ export const PROJECTS: Project[] = [
       "Prototipe Odoo ERP end-to-end yang dikonfigurasi dengan alur kerja teknis untuk inspeksi mobil bekas, pencarian unit (TCM), dan operasional pengiriman kendaraan ke pelanggan.",
     seoDescription:
       "Configured a multi-workflow Odoo ERP system covering used car inspection, sourcing, and delivery operations.",
-    year: "2026",
+    year: "2025",
     image: "/projects/mechanic-pro.png",
-    period: { start: "2026" },
+    period: { start: "2025" },
     link: "",
     links: {
       live: "",
@@ -209,6 +159,56 @@ export const PROJECTS: Project[] = [
       "Mengurangi celah serah terima manual melalui tahapan terstandar, custom field form, dan pelacakan tugas.",
     ],
     collaboration: COLLABORATION["mechanic-pro-erp"],
+  },
+   {
+    id: "spotify-social-redesign",
+    title: "Spotify Redesign - Personal Song Sharing & Community",
+    seoTitle: "Spotify UI/UX Redesign - Social Song Sharing | Ahmad Fuady",
+    category: "UI/UX Design",
+    categoryId: "Desain UI/UX",
+    tagline:
+      "A Human-Centered Design (HCD) mobile redesign of Spotify that introduces an in-app personal chat and genre-based community experience for seamless music sharing.",
+    taglineId:
+      "Redesain antarmuka mobile Spotify berbasis Human-Centered Design (HCD) yang menambahkan fitur chat personal dan komunitas berbasis genre untuk berbagi lagu secara langsung.",
+    seoDescription:
+      "Redesigned the Spotify mobile experience in Figma with in-app personal song sharing chat and genre communities.",
+    year: "2024",
+    image: "/projects/spotify-redesign.jpg",
+    period: { start: "2024" },
+    link: "https://www.figma.com/proto/xabKAWE09doRYDKL7tsBam/project-HCD?node-id=3-3&p=f&t=GyKelNENkxFEcLGB-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=16%3A2",
+    links: {
+      live: "https://www.figma.com/proto/xabKAWE09doRYDKL7tsBam/project-HCD?node-id=3-3&p=f&t=GyKelNENkxFEcLGB-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=16%3A2",
+      repo: "",
+    },
+    skills: [
+      "Figma",
+      "UI/UX Design",
+      "Human-Centered Design",
+      "Wireframing",
+      "Interactive Prototyping",
+    ],
+    coverSkills: ["Figma", "UI/UX Design", "Prototyping"],
+    features: [
+      "In-app personal chat enabling users to send, preview, and discuss tracks directly without leaving Spotify.",
+      "Genre-based Community hub (Rock, Pop, Hip-Hop, R&B, Jazz, EDM, K-Pop) for discovering shared recommendations.",
+      "Streamlined Home, Search, and Your Library navigation with quick category filters (All, Music, Podcasts).",
+      "Interactive high-fidelity Figma prototype covering onboarding, browsing, community threads, and direct song sharing.",
+    ],
+    featuresId: [
+      "Fitur chat personal di dalam aplikasi yang memudahkan pengguna mengirim, memutar pratinjau, dan mendiskusikan lagu tanpa keluar dari Spotify.",
+      "Hub Komunitas berbasis genre (Rock, Pop, Hip-Hop, R&B, Jazz, EDM, K-Pop) untuk menemukan rekomendasi lagu bersama.",
+      "Navigasi Home, Search, dan Your Library yang dirapikan dengan filter kategori cepat (All, Music, Podcasts).",
+      "Prototipe interaktif high-fidelity di Figma yang mencakup alur onboarding, eksplorasi, komunitas, dan berbagi lagu langsung.",
+    ],
+    impact: [
+      "Eliminates the friction of copying links to external messaging apps just to share a song with friends.",
+      "Increases music discovery through social interactions and genre-focused communities.",
+    ],
+    impactId: [
+      "Menghilangkan hambatan menyalin tautan ke aplikasi chat eksternal hanya untuk berbagi lagu dengan teman.",
+      "Meningkatkan eksplorasi musik melalui interaksi sosial dan komunitas berdasarkan genre favorit.",
+    ],
+    collaboration: COLLABORATION["spotify-social-redesign"],
   },
 ]
 

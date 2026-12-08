@@ -1,12 +1,12 @@
 {
-  "name": "firdaus-zickrian-portfolio",
+  "name": "ahmad-fuady-portfolio",
   "version": "0.1.0",
-  "description": "My personal portfolio for AI, machine learning, and full-stack development projects.",
+  "description": "My personal portfolio for Front-End Development, UI/UX Design, and Odoo ERP projects.",
   "license": "MIT",
   "author": {
-    "name": "Firdaus Khotibul Zickrian",
-    "email": "firdauskhotibulzickrian@gmail.com",
-    "url": "https://github.com/zickrian"
+    "name": "Ahmad Fuady",
+    "email": "ahmadfuady69@gmail.com",
+    "url": "https://github.com/ahmdfuady"
   },
   "scripts": {
     "dev": "next dev",
