@@ -29,20 +29,15 @@ export const MAIN_NAV: NavItem[] = [
     href: "/projects",
   },
   {
-    title: "Blog",
-    href: "/blog",
-  },
-  {
     title: "Gallery",
     href: "/gallery",
   },
 ]
-
-export const X_HANDLE = " "
+export const X_HANDLE = ""
 export const GITHUB_USERNAME = "ahmdfuady"
 export const GITHUB_REPO = "ahmdfuady/fuady"
-export const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO}`
+export const GITHUB_REPO_URL = "https://github.com/ahmdfuady/fuady"
 export const UTM_PARAMS = {
-  utm_source: "zickrian",
+  utm_source: "ahmdfuady",
 }
 

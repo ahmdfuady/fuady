@@ -6,15 +6,15 @@ import { PROJECTS } from "@/features/portfolio/data/projects"
 import { ProjectsPageContent } from "@/features/projects/components/projects-page-content"
 import { createPageMetadata } from "@/lib/seo"
 
-const title = "AI & Machine Learning Projects"
+const title = "Projects"
 const description =
-  "A selection of projects I've built across AI, machine learning, data, and full-stack development."
+  "A selection of projects I've built across Front-End Development, UI/UX Design, and Odoo ERP systems."
 const keywords = [
-  "Firdaus Khotibul Zickrian projects",
-  "zickrian projects",
-  "AI projects",
-  "machine learning projects",
-  "full-stack development projects",
+  "Ahmad Fuady projects",
+  "fuady projects",
+  "front-end development projects",
+  "UI/UX design projects",
+  "Odoo ERP projects",
 ]
 
 function getProjectsJsonLd() {

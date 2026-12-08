@@ -8,50 +8,70 @@ export type Activity = {
   level: number
 }
 
-type GitHubContributionsResponse = {
-  contributions?: Activity[]
+const LEVEL_MAP: Record<string, number> = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
 }
 
-function isActivity(value: unknown): value is Activity {
-  if (!value || typeof value !== "object") return false
-
-  const activity = value as Record<string, unknown>
-
-  return (
-    typeof activity.date === "string" &&
-    /^\d{4}-\d{2}-\d{2}$/.test(activity.date) &&
-    typeof activity.count === "number" &&
-    Number.isFinite(activity.count) &&
-    activity.count >= 0 &&
-    typeof activity.level === "number" &&
-    Number.isInteger(activity.level) &&
-    activity.level >= 0 &&
-    activity.level <= 4
-  )
-}
-
-async function fetchFromJogruber(username: string): Promise<Activity[] | null> {
+async function fetchFromGitHubGraphQL(
+  username: string,
+  token: string
+): Promise<Activity[] | null> {
   try {
-    const res = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${username}?y=all`,
-      {
-        headers: { Accept: "application/json" },
-        signal: AbortSignal.timeout(5000),
+    const query = `
+      query($userName:String!) {
+        user(login: $userName) {
+          contributionsCollection {
+            contributionCalendar {
+              weeks {
+                contributionDays {
+                  contributionCount
+                  date
+                  contributionLevel
+                }
+              }
+            }
+          }
+        }
       }
-    )
+    `
+
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        query,
+        variables: { userName: username },
+      }),
+      signal: AbortSignal.timeout(5000),
+    })
+
     if (!res.ok) return null
 
-    const data = (await res.json()) as GitHubContributionsResponse
-    const contributions = data.contributions
+    const json = await res.json()
+    const weeks =
+      json?.data?.user?.contributionsCollection?.contributionCalendar?.weeks
 
-    if (
-      Array.isArray(contributions) &&
-      contributions.length > 0 &&
-      contributions.every(isActivity)
-    ) {
-      return contributions
+    if (!Array.isArray(weeks)) return null
+
+    const days: Activity[] = []
+    for (const week of weeks) {
+      for (const day of week.contributionDays) {
+        days.push({
+          date: day.date,
+          count: day.contributionCount,
+          level: LEVEL_MAP[day.contributionLevel] ?? 0,
+        })
+      }
     }
-    return null
+
+    return days.length > 0 ? days : null
   } catch {
     return null
   }
@@ -100,30 +120,24 @@ async function fetchFromGitHubDirect(
       days.push({ date, count, level })
     }
 
-    if (days.length > 0 && days.every(isActivity)) {
-      return days
-    }
-    return null
+    return days.length > 0 ? days : null
   } catch {
     return null
   }
 }
 
 export const getGitHubContributions = unstable_cache(
-  // Throws on failure instead of swallowing it here: `unstable_cache` only
-  // memoizes a *resolved* value, so a caught-and-returned `[]` would get
-  // stored as "no contributions" for the full 24h `revalidate` window off the
-  // back of a single network hiccup - every visitor would see the empty
-  // fallback for a day. Letting it throw means a failed fetch is retried on
-  // the very next request instead.
-  //
-  // Dual-source strategy:
-  // 1. Primary: jogruber API for full multi-year history.
-  // 2. Fallback: official GitHub public profile HTML endpoint for rock-solid 1-year history.
   async () => {
-    const jogruberResult = await fetchFromJogruber(GITHUB_USERNAME)
-    if (jogruberResult) {
-      return jogruberResult
+    const token = process.env.GITHUB_TOKEN
+
+    if (token) {
+      const graphqlResult = await fetchFromGitHubGraphQL(
+        GITHUB_USERNAME,
+        token
+      )
+      if (graphqlResult) {
+        return graphqlResult
+      }
     }
 
     const directGitHubResult = await fetchFromGitHubDirect(GITHUB_USERNAME)
@@ -133,6 +147,6 @@ export const getGitHubContributions = unstable_cache(
 
     throw new Error("Failed to fetch GitHub contributions from all sources")
   },
-  ["github-contributions"],
-  { revalidate: 86400 }
+  ["github-contributions-graphql-v1"],
+  { revalidate: 3600 }
 )

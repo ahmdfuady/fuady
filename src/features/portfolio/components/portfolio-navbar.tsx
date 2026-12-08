@@ -87,53 +87,6 @@ function IconProjects({ className, active = false }: IconProps) {
   )
 }
 
-function IconBlog({ className, active = false }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={cn(
-        "transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:rotate-[-2deg]",
-        className
-      )}
-    >
-      <path
-        d="M6 2h14v20H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"
-        fill="currentColor"
-        opacity={active ? 0.16 : 0.06}
-      />
-      <path
-        d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M8 7h8"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        className="transition-transform duration-300 ease-out group-hover:translate-x-0.5"
-      />
-      <path
-        d="M8 11h8"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        className="transition-transform duration-300 ease-out group-hover:translate-x-1"
-      />
-      <path
-        d="M8 15h5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        className="transition-transform duration-300 ease-out group-hover:translate-x-0.5"
-      />
-    </svg>
-  )
-}
-
 function IconGallery({ className, active = false }: IconProps) {
   return (
     <svg
@@ -252,13 +205,6 @@ export function PortfolioNavbar({ className }: { className?: string }) {
       type: "link" as const,
     },
     {
-      id: "blog",
-      label: t.nav.blog,
-      href: "/blog",
-      icon: IconBlog,
-      type: "link" as const,
-    },
-    {
       id: "gallery",
       label: t.nav.gallery,
       href: "/gallery",
@@ -286,7 +232,7 @@ export function PortfolioNavbar({ className }: { className?: string }) {
       )}
       aria-label="Main Navigation"
     >
-      <div className="relative grid h-full w-full grid-cols-5">
+      <div className="relative grid h-full w-full grid-cols-4">
         {items.map((item) => {
           if (item.type === "link") {
             const isActive =
@@ -357,8 +303,9 @@ export function PortfolioNavbar({ className }: { className?: string }) {
         })}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          className="pointer-events-none absolute inset-y-0 left-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
           style={{
+            width: "25%",
             opacity: activeItemIndex >= 0 ? 1 : 0,
             transform: `translate3d(${Math.max(activeItemIndex, 0) * 100}%, 0, 0)`,
           }}

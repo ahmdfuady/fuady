@@ -1,13 +1,13 @@
 import type { TechStack } from "../types/tech-stack"
 
-// Icon SVG paths sourced from https://simpleicons.org (via /icons/tech-stack-v1.svg)
+// Icon slugs sourced from https://simpleicons.org
 export const TECH_STACK: TechStack[] = [
   // Frontend & UI
   {
     key: "js",
     title: "JavaScript",
     href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    iconId: "js",
+    iconId: "javascript",
     categories: ["Frontend"],
   },
   {
@@ -28,7 +28,7 @@ export const TECH_STACK: TechStack[] = [
     key: "nextjs2",
     title: "Next.js",
     href: "https://nextjs.org/",
-    iconId: "nextjs2",
+    iconId: "nextdotjs",
     categories: ["Frontend"],
   },
   {
@@ -36,6 +36,20 @@ export const TECH_STACK: TechStack[] = [
     title: "Tailwind CSS",
     href: "https://tailwindcss.com/",
     iconId: "tailwindcss",
+    categories: ["Frontend"],
+  },
+  {
+    key: "flutter",
+    title: "Flutter",
+    href: "https://flutter.dev/",
+    iconId: "flutter",
+    categories: ["Frontend"],
+  },
+  {
+    key: "figma",
+    title: "Figma",
+    href: "https://www.figma.com/",
+    iconId: "figma",
     categories: ["Frontend"],
   },
 
@@ -51,7 +65,14 @@ export const TECH_STACK: TechStack[] = [
     key: "nodejs",
     title: "Node.js",
     href: "https://nodejs.org/",
-    iconId: "nodejs",
+    iconId: "nodedotjs",
+    categories: ["Backend & Data"],
+  },
+  {
+    key: "laravel",
+    title: "Laravel",
+    href: "https://laravel.com/",
+    iconId: "laravel",
     categories: ["Backend & Data"],
   },
   {
@@ -102,7 +123,7 @@ export const TECH_STACK: TechStack[] = [
     key: "gemini",
     title: "Gemini",
     href: "https://gemini.google.com/",
-    iconId: "gemini",
+    iconId: "googlegemini",
     categories: ["Data & AI"],
   },
   {
@@ -120,7 +141,14 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Data & AI"],
   },
 
-  // Tools
+  // Tools & ERP
+  {
+    key: "odoo",
+    title: "Odoo",
+    href: "https://www.odoo.com/",
+    iconId: "odoo",
+    categories: ["Tools"],
+  },
   {
     key: "github",
     title: "GitHub",
@@ -132,7 +160,7 @@ export const TECH_STACK: TechStack[] = [
     key: "vscode",
     title: "Visual Studio Code",
     href: "https://code.visualstudio.com/",
-    iconId: "vscode",
+    iconId: "visualstudiocode",
     categories: ["Tools"],
   },
 ]

@@ -7,26 +7,10 @@ import { Projects } from "@/features/portfolio/components/projects"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
 import { USER } from "@/features/portfolio/data/user"
 
-// Below-fold components dynamically imported with SSR enabled
-// to keep full SEO while code-splitting the initial JS payload
 const GitHubContributions = dynamic(
   () =>
     import("@/features/portfolio/components/github-contributions").then(
       (m) => m.GitHubContributions
-    ),
-  { ssr: true }
-)
-
-const Awards = dynamic(
-  () =>
-    import("@/features/portfolio/components/awards").then((m) => m.Awards),
-  { ssr: true }
-)
-
-const Publications = dynamic(
-  () =>
-    import("@/features/portfolio/components/publications").then(
-      (m) => m.Publications
     ),
   { ssr: true }
 )
@@ -68,12 +52,6 @@ export default function Page() {
       <SectionSeparator />
 
       <GitHubContributions />
-      <SectionSeparator />
-
-      <Awards />
-      <SectionSeparator />
-
-      <Publications />
       <SectionSeparator />
 
       <Certifications />
