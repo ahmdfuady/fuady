@@ -162,7 +162,6 @@ function Astronaut({
             }}
             className={`absolute top-0 left-px flex h-3.5 w-8 origin-left items-center justify-center rounded-r-sm font-mono text-[8px] font-bold tracking-tight ${astronaut.flagClass}`}
           >
-            AF
           </motion.div>
         </div>
       </motion.div>

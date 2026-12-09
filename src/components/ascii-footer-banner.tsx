@@ -122,7 +122,7 @@ export function AsciiFooterBanner({ className = "" }: AsciiFooterBannerProps) {
           {/* CTA Button */}
           <div className="mt-3.5 sm:mt-4.5">
             <a
-              href="https://wa.me/6285155487647"
+              href="https://wa.me/62895635137292"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-8 shrink-0 items-center justify-center rounded-[min(var(--radius-lg),10px)] bg-white px-3.5 text-sm font-medium text-zinc-950 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-md active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"

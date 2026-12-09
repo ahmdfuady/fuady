@@ -8,9 +8,9 @@ export const USER: User = {
   gender: "male",
   pronouns: "he/him",
 
-  bio: "I'm a Computer Science student focused on front-end development and ERP solutions, with hands-on experience in configuration, data imports, and technical documentation.",
+  bio: "I'm a Computer Science student focused on crafting modern front-end interfaces and functional ERP workflows. Experienced in Odoo configuration, data migration, and technical documentation, I enjoy turning complex business processes into intuitive digital solutions.",
   bioId:
-    "Saya mahasiswa Ilmu Komputer yang berfokus pada pengembangan front-end dan solusi ERP, dengan pengalaman dalam konfigurasi, impor data, dan dokumentasi teknis.",
+    "Saya adalah mahasiswa Ilmu Komputer yang berfokus pada pengembangan antarmuka front-end modern serta alur kerja ERP yang fungsional. Dengan pengalaman dalam konfigurasi Odoo, migrasi data, dan penyusunan dokumentasi teknis, saya senang mengubah proses bisnis yang kompleks menjadi solusi digital yang intuitif..",
 
   flipSentences: [
     "Front-End Developer",
@@ -46,8 +46,8 @@ export const USER: User = {
     },
   ],
 
-  about: `I'm a Computer Science student focused on front-end development and ERP solutions. I work with configuration, data imports, and technical documentation.`,
-  aboutId: `Saya mahasiswa Ilmu Komputer yang berfokus pada pengembangan front-end dan solusi ERP. Saya berpengalaman dalam konfigurasi, impor data, dan dokumentasi teknis.`,
+  about: `I'm a Computer Science student focused on crafting modern front-end interfaces and functional ERP workflows. Experienced in Odoo configuration, data migration, and technical documentation, I enjoy turning complex business processes into intuitive digital solutions.`,
+  aboutId: `Saya adalah mahasiswa Ilmu Komputer yang berfokus pada pengembangan antarmuka front-end modern serta alur kerja ERP yang fungsional. Dengan pengalaman dalam konfigurasi Odoo, migrasi data, dan penyusunan dokumentasi teknis, saya senang mengubah proses bisnis yang kompleks menjadi solusi digital yang intuitif..`,
 
   avatar: "/image/profile.png",
   ogImage: "/image/og.png",

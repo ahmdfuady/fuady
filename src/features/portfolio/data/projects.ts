@@ -37,6 +37,42 @@ const COLLABORATION: Record<string, ProjectCollaboration> = {
       "Mengintegrasikan modul Project, Field Service, dan Quality Control untuk menstandarkan serah terima operasional.",
     ],
   },
+  sehatri: {
+    ownership: "Individual project",
+    ownershipId: "Proyek Individu",
+    label: "Individual",
+    team: "Solo project",
+    role: "UI/UX Designer & Prototyper",
+    roleId: "Desainer UI/UX & Prototyper",
+    contributions: [
+      "Designed an accessible mobile healthcare interface supporting NIK and email authentication for streamlined patient onboarding.",
+      "Created user flows for healthcare facility queue registration, doctor consultation scheduling, medical records, and nearby hospital discovery.",
+      "Built an interactive high-fidelity prototype in Figma.",
+    ],
+    contributionsId: [
+      "Merancang antarmuka aplikasi kesehatan mobile yang mudah diakses dengan dukungan autentikasi NIK dan email untuk mempermudah pendaftaran pasien.",
+      "Menyusun alur pengguna untuk pendaftaran antrean faskes, penjadwalan konsultasi dokter, rekam medis, dan pencarian rumah sakit terdekat.",
+      "Membangun prototipe interaktif high-fidelity di Figma.",
+    ],
+  },
+  educycle: {
+    ownership: "Team project",
+    ownershipId: "Proyek Tim",
+    label: "Team",
+    team: "EduCycle development team",
+    role: "Frontend Developer",
+    roleId: "Frontend Developer",
+    contributions: [
+      "Developed responsive user interfaces using React, Next.js, and Tailwind CSS based on the circular-economy educational donation design system.",
+      "Implemented key user flows for donating educational goods, browsing available learning resources, and submitting recipient requests.",
+      "Built interactive impact counters and clean component layouts to highlight community contributions and verified distribution stats.",
+    ],
+    contributionsId: [
+      "Mengembangkan antarmuka pengguna yang responsif menggunakan React, Next.js, dan Tailwind CSS berdasarkan sistem desain donasi pendidikan berbasis ekonomi sirkular.",
+      "Mengimplementasikan alur pengguna utama untuk berdonasi barang pendidikan, menelusuri sumber belajar yang tersedia, dan mengajukan kebutuhan penerima.",
+      "Membangun penghitung dampak interaktif serta tata letak komponen yang rapi untuk menampilkan kontribusi komunitas dan statistik penyaluran.",
+    ],
+  },
   "spotify-social-redesign": {
     ownership: "Individual project",
     ownershipId: "Proyek Individu",
@@ -160,7 +196,107 @@ export const PROJECTS: Project[] = [
     ],
     collaboration: COLLABORATION["mechanic-pro-erp"],
   },
-   {
+  {
+    id: "sehatri",
+    title: "SEHATRI - Digital Healthcare & Clinic Queue App",
+    seoTitle: "SEHATRI - Healthcare Mobile UI/UX Design | Ahmad Fuady",
+    category: "UI/UX Design",
+    categoryId: "Desain UI/UX",
+    tagline:
+      "A mobile healthcare service application designed to simplify clinic queue registration, doctor consultations, medical record access, and nearby hospital search using NIK integration.",
+    taglineId:
+      "Aplikasi layanan kesehatan mobile yang dirancang untuk mempermudah pendaftaran antrean faskes, konsultasi dokter, akses rekam medis, dan pencarian rumah sakit terdekat berbasis integrasi NIK.",
+    seoDescription:
+      "Designed the SEHATRI mobile healthcare experience in Figma featuring NIK login, clinic queue booking, doctor schedules, and digital medical records.",
+    year: "2026",
+    image: "/projects/sehatri.jpg",
+    period: { start: "2026" },
+    link: "https://www.figma.com/proto/J8CsaeUgFneCospxDEklfa/UTS-GRAPHIC?node-id=1-2&starting-point-node-id=1%3A2&t=BvMEIZvOtJlabWFp-1",
+    links: {
+      live: "https://www.figma.com/proto/J8CsaeUgFneCospxDEklfa/UTS-GRAPHIC?node-id=1-2&starting-point-node-id=1%3A2&t=BvMEIZvOtJlabWFp-1",
+      repo: "",
+    },
+    skills: [
+      "Figma",
+      "UI/UX Design",
+      "Mobile App Design",
+      "Wireframing",
+      "Interactive Prototyping",
+    ],
+    coverSkills: ["Figma", "UI/UX Design", "Prototyping"],
+    features: [
+      "Streamlined onboarding and authentication supporting both National Identity Number (NIK) and email credentials.",
+      "Online healthcare facility queue registration to minimize physical waiting room congestion.",
+      "Doctor consultation scheduling, digital medical history tracking, and location-based nearby hospital search.",
+      "Interactive high-fidelity mobile prototype built in Figma.",
+    ],
+    featuresId: [
+      "Proses masuk dan pendaftaran praktis yang mendukung kredensial Nomor Induk Kependudukan (NIK) maupun email.",
+      "Pendaftaran antrean fasilitas kesehatan secara daring untuk mengurangi penumpukan antrean fisik di ruang tunggu.",
+      "Penjadwalan konsultasi dokter, pemantauan riwayat rekam medis digital, serta pencarian rumah sakit terdekat berbasis lokasi.",
+      "Prototipe mobile interaktif high-fidelity yang dibangun di Figma.",
+    ],
+    impact: [
+      "Simplifies patient access to public and private healthcare services through unified NIK-based verification.",
+      "Reduces administrative friction from registration and queuing to consultation follow-ups.",
+    ],
+    impactId: [
+      "Mempermudah akses pasien terhadap layanan kesehatan melalui verifikasi terpadu berbasis NIK.",
+      "Mengurangi hambatan administratif mulai dari pendaftaran, pengambilan nomor antrean, hingga tindak lanjut konsultasi.",
+    ],
+    collaboration: COLLABORATION.sehatri,
+  },
+  {
+    id: "educycle",
+    title: "EduCycle - Circular Economy Educational Donation Platform",
+    seoTitle: "EduCycle - Educational Donation Platform | Ahmad Fuady",
+    category: "Web Application",
+    categoryId: "Aplikasi Web",
+    tagline:
+      "A circular-economy educational donation platform connecting donors of pre-loved learning materials with students and schools in need.",
+    taglineId:
+      "Platform donasi barang pendidikan berbasis circular economy yang menghubungkan niat baik masyarakat dengan kebutuhan spesifik para penerima.",
+    seoDescription:
+      "EduCycle is a React, Next.js, and Tailwind CSS web platform for donating and distributing pre-loved educational goods.",
+    year: "2025",
+    image: "/projects/educycle.png",
+    period: { start: "2025" },
+    link: "https://www.figma.com/proto/eTNpvKYNL2hOTvNIzhgX2F/Prototype?node-id=163-32861&starting-point-node-id=163%3A32861&t=E4DOim391SUp5E9Y-1",
+    links: {
+      live: "https://www.figma.com/proto/eTNpvKYNL2hOTvNIzhgX2F/Prototype?node-id=163-32861&starting-point-node-id=163%3A32861&t=E4DOim391SUp5E9Y-1",
+      repo: "",
+    },
+    skills: [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Responsive Design",
+      "Figma",
+    ],
+    coverSkills: ["React", "Next.js", "Tailwind CSS"],
+    features: [
+      "Dual-sided donation flow allowing contributors to list pre-loved books and school supplies while recipients submit verified learning needs.",
+      "Live community impact metrics showcasing active users, distributed educational items, and partner schools.",
+      "Clean, accessible green-accented UI built with Next.js and Tailwind CSS for fast browsing across desktop and mobile devices.",
+      "Interactive prototype and end-to-end user journey covering item discovery, donation submission, and fulfillment tracking.",
+    ],
+    featuresId: [
+      "Alur donasi dua arah yang memungkinkan donatur menyalurkan buku dan perlengkapan belajar layak pakai sementara penerima mengajukan kebutuhan spesifik.",
+      "Metrik dampak komunitas yang menampilkan jumlah pengguna aktif, barang pendidikan tersalurkan, dan sekolah penerima manfaat.",
+      "Antarmuka bersih dan aksesibel bernuansa hijau yang dibangun dengan Next.js dan Tailwind CSS agar ringan diakses di desktop maupun mobile.",
+      "Prototipe interaktif dan alur pengguna menyeluruh mulai dari pencarian barang, pengajuan donasi, hingga pelacakan penyaluran.",
+    ],
+    impact: [
+      "Extends the lifecycle of reusable educational materials through a structured circular-economy workflow.",
+      "Matches donations directly to verified student and school needs, reducing wasted or mismatched aid.",
+    ],
+    impactId: [
+      "Memperpanjang siklus guna perlengkapan belajar layak pakai melalui alur ekonomi sirkular yang terstruktur.",
+      "Menghubungkan donasi langsung dengan kebutuhan spesifik pelajar dan sekolah sehingga penyaluran lebih tepat sasaran.",
+    ],
+    collaboration: COLLABORATION.educycle,
+  },
+  {
     id: "spotify-social-redesign",
     title: "Spotify Redesign - Personal Song Sharing & Community",
     seoTitle: "Spotify UI/UX Redesign - Social Song Sharing | Ahmad Fuady",
