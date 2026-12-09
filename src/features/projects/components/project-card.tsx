@@ -13,9 +13,11 @@ import { useTranslation } from "@/lib/i18n/use-translation"
 export function ProjectCard({
   project,
   eager,
+  index = 0,
 }: {
   project: Project
   eager?: boolean
+  index?: number
 }) {
   const { language } = useTranslation()
   const href = `/projects/${project.id}`
@@ -34,7 +36,8 @@ export function ProjectCard({
   return (
     <div
       id={`project-${project.id}`}
-      className="group flex flex-col gap-2 bg-background p-3 transition-[background-color] duration-200 ease-out hover:bg-accent-muted"
+      className="group/project-card animate-card-content motion-reduce:animate-none flex flex-col gap-2 bg-background p-3 transition-[transform,background-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:bg-accent-muted hover:shadow-[0_12px_32px_-18px_var(--color-foreground)] motion-reduce:transform-none"
+      style={{ animationDelay: `${index * 70}ms` }}
     >
       <Link
         href={href}
@@ -57,7 +60,7 @@ export function ProjectCard({
           />
 
           {/* Standardized Floating Frame in the center */}
-          <div className="relative z-10 flex aspect-[16/10] w-[86%] items-center justify-center overflow-hidden rounded-lg border border-black/20 bg-black/40 shadow-xl shadow-black/40 transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 dark:border-white/20">
+          <div className="relative z-10 flex aspect-[16/10] w-[86%] items-center justify-center overflow-hidden rounded-lg border border-black/20 bg-black/40 shadow-xl shadow-black/40 transition-[transform,box-shadow] duration-500 ease-out group-hover/project-card:scale-[1.03] group-hover/project-card:shadow-[0_18px_36px_-20px_var(--color-foreground)] motion-reduce:transition-none motion-reduce:group-hover/project-card:scale-100 dark:border-white/20">
             {/* Empty space / slip filler: Blurred project photo */}
             <Image
               src={project.image}
@@ -89,7 +92,7 @@ export function ProjectCard({
             <p className="text-lg leading-snug font-medium text-balance">
               {project.title}
             </p>
-            <ArrowUpRightIcon className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRightIcon className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover/project-card:translate-x-1 group-hover/project-card:-translate-y-1" />
           </div>
 
           <p className="line-clamp-2 text-sm leading-6 text-muted-foreground">
@@ -99,7 +102,12 @@ export function ProjectCard({
           <div className="flex flex-wrap items-center gap-1.5">
             <Tag>{project.year}</Tag>
             {coverSkills.map((skill) => (
-              <Tag key={skill}>{skill}</Tag>
+              <Tag
+                key={skill}
+                className="transition-[transform,background-color,border-color] duration-200 group-hover/project-card:border-foreground/20 group-hover/project-card:bg-muted/90 group-hover/project-card:-translate-y-px"
+              >
+                {skill}
+              </Tag>
             ))}
           </div>
         </div>
@@ -114,7 +122,12 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <div className="grid grid-cols-1 gap-px border-b border-line bg-line sm:grid-cols-2">
       {projects.map((project, index) => (
-        <ProjectCard key={project.id} project={project} eager={index < 2} />
+        <ProjectCard
+          key={project.id}
+          project={project}
+          eager={index < 2}
+          index={index}
+        />
       ))}
       {isOdd && (
         <div className="hidden min-h-[300px] flex-col items-center justify-center bg-background p-6 select-none sm:flex">

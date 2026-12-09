@@ -10,7 +10,6 @@ export const EXPERIENCES: Experience[] = [
   {
     id: "ctech-erp",
     companyName: "PT Ctech ERP Indonesia",
-    companyWebsite: "https://ctecherp.com",
     positions: [
       {
         id: "ctech-erp-1",

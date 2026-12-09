@@ -1,6 +1,9 @@
 "use client"
 
+import { useState } from "react"
+
 import { useTranslation } from "@/lib/i18n/use-translation"
+import { cn } from "@/lib/utils"
 
 import { STACK_CATEGORIES, TECH_STACK } from "../data/tech-stack"
 import type { TechStack as TechStackType } from "../types/tech-stack"
@@ -11,6 +14,18 @@ const DARK_INVERT_ICONS = new Set(["nextdotjs", "github", "pandas"])
 export function TechStack() {
   const { t } = useTranslation()
   const grouped = groupByCategory(TECH_STACK)
+  const [selectedTech, setSelectedTech] = useState<string | null>(null)
+
+  function selectTech(tech: TechStackType) {
+    const nextSelection = selectedTech === tech.key ? null : tech.key
+    setSelectedTech(nextSelection)
+
+    window.dispatchEvent(
+      new CustomEvent("portfolio:tech-filter", {
+        detail: { tech: nextSelection ? tech.title : null },
+      })
+    )
+  }
 
   return (
     <Panel id="stack">
@@ -43,11 +58,19 @@ export function TechStack() {
               <ul className="flex flex-wrap gap-1.5 px-4">
                 {items.map((tech) => (
                   <li key={tech.key} className="flex">
-                    <a
-                      href={tech.href}
-                      target="_blank"
-                      rel="noopener"
-                      className="flex h-(--badge-height) items-center justify-center gap-1.5 rounded-lg bg-muted/60 px-1.75 font-mono text-xs text-foreground inset-ring-1 inset-ring-border transition-colors hover:bg-muted/90"
+                    <button
+                      type="button"
+                      aria-pressed={selectedTech === tech.key}
+                      onClick={() => selectTech(tech)}
+                      className={cn(
+                        "flex h-(--badge-height) cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-muted/60 px-1.75 font-mono text-xs text-foreground inset-ring-1 inset-ring-border",
+                        "motion-safe:transition-[transform,background-color,box-shadow,color] motion-safe:duration-200",
+                        "hover:-translate-y-0.5 hover:bg-muted/90 hover:shadow-[0_4px_14px_-6px_var(--color-foreground)]",
+                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40",
+                        "active:translate-y-0",
+                        selectedTech === tech.key &&
+                          "-translate-y-0.5 bg-foreground text-background shadow-[0_4px_16px_-6px_var(--color-foreground)] hover:bg-foreground"
+                      )}
                     >
                       {tech.key === "chatgpt" ? (
                         <svg
@@ -70,7 +93,7 @@ export function TechStack() {
                         />
                       )}
                       {tech.title}
-                    </a>
+                    </button>
                   </li>
                 ))}
               </ul>

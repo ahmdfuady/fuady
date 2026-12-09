@@ -106,16 +106,16 @@ export function AsciiFooterBanner({ className = "" }: AsciiFooterBannerProps) {
           {/* Headline */}
           <h2 className="text-lg font-bold tracking-tight text-white leading-snug sm:text-2xl sm:leading-tight sm:whitespace-nowrap">
             {l(
-              "Building the future with data, AI, and code.",
-              "Membangun masa depan dengan data, AI, dan kode."
+              "Crafting interfaces, web apps, and ERP workflows.",
+              "Crafting interfaces, web apps, and ERP workflows."
             )}
           </h2>
 
           {/* Description */}
           <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:mt-2 sm:text-sm max-w-sm sm:max-w-lg">
             {l(
-              "Exploring practical machine learning systems, data products, and full-stack software.",
-              "Mengeksplorasi sistem machine learning praktis, produk data, dan perangkat lunak full-stack."
+              "Building fast, user-focused web applications with modern frameworks while architecting practical ERP modules and data-driven workflows for everyday operations.",
+              "Membangun aplikasi web yang cepat dan berorientasi pada pengguna dengan menggunakan kerangka kerja modern, sekaligus merancang modul ERP yang praktis serta alur kerja berbasis data untuk operasional sehari-hari.."
             )}
           </p>
 

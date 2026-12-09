@@ -239,7 +239,10 @@ export function ProjectDetail({ project }: { project: Project }) {
       <Section title={t.projectDetail.stack}>
         <div className="flex flex-wrap gap-1.5">
           {project.skills.map((skill) => (
-            <Tag key={skill} className="px-2.5 py-1 text-xs">
+            <Tag
+              key={skill}
+              className="cursor-default px-2.5 py-1 text-xs transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:bg-muted/90 hover:shadow-[0_6px_14px_-10px_var(--color-foreground)]"
+            >
               {skill}
             </Tag>
           ))}
@@ -280,7 +283,7 @@ function Section({
 
 function MetaCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-card px-4 py-5 md:px-6">
+    <div className="group/meta-card bg-card px-4 py-5 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-px hover:bg-accent-muted/50 hover:shadow-[inset_0_-2px_0_var(--color-foreground)] md:px-6">
       <dt className="mb-1 font-handwritten text-[1rem] tracking-[0.18em] text-muted-foreground uppercase">
         {label}
       </dt>

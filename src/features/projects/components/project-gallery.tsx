@@ -43,14 +43,14 @@ export function ProjectGallery({
       {/* Navigation arrows */}
       <button
         onClick={prev}
-        className="absolute top-1/2 left-2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-card/80 text-foreground shadow-md backdrop-blur transition-colors hover:bg-card"
+        className="absolute top-1/2 left-2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-card/80 text-foreground shadow-md backdrop-blur transition-[transform,background-color,box-shadow] duration-200 hover:-translate-x-px hover:scale-105 hover:bg-card hover:shadow-lg active:scale-95"
         aria-label="Previous image"
       >
         <ChevronLeftIcon className="size-4" />
       </button>
       <button
         onClick={next}
-        className="absolute top-1/2 right-2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-card/80 text-foreground shadow-md backdrop-blur transition-colors hover:bg-card"
+        className="absolute top-1/2 right-2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-card/80 text-foreground shadow-md backdrop-blur transition-[transform,background-color,box-shadow] duration-200 hover:translate-x-px hover:scale-105 hover:bg-card hover:shadow-lg active:scale-95"
         aria-label="Next image"
       >
         <ChevronRightIcon className="size-4" />

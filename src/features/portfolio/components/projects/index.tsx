@@ -2,6 +2,7 @@
 
 import { ArrowUpRightIcon } from "lucide-react"
 import Link from "next/link"
+import { useEffect, useState } from "react"
 
 import { CollapsibleList } from "@/components/collapsible-list"
 import { SectionCallout } from "@/components/section-callout"
@@ -15,6 +16,29 @@ import { ProjectItem } from "./project-item"
 export function Projects() {
   const { t } = useTranslation()
   const intentPrefetch = useIntentPrefetch("/projects")
+  const [selectedTech, setSelectedTech] = useState<string | null>(null)
+
+  useEffect(() => {
+    function handleTechFilter(event: Event) {
+      const detail = (event as CustomEvent<{ tech: string | null }>).detail
+      setSelectedTech(detail.tech)
+
+      if (detail.tech) {
+        document
+          .getElementById("projects")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" })
+      }
+    }
+
+    window.addEventListener("portfolio:tech-filter", handleTechFilter)
+    return () =>
+      window.removeEventListener("portfolio:tech-filter", handleTechFilter)
+  }, [])
+
+  const visibleProjectCount = selectedTech
+    ? PROJECTS.filter((project) => projectMatchesTech(project, selectedTech))
+        .length
+    : PROJECTS.length
 
   return (
     <Panel id="projects">
@@ -26,7 +50,9 @@ export function Projects() {
         <div className="flex items-center justify-between gap-3">
           <PanelTitle>
             {t.projects.title}
-            <PanelTitleSup>({PROJECTS.length})</PanelTitleSup>
+            <PanelTitleSup>
+              ({selectedTech ? visibleProjectCount : PROJECTS.length})
+            </PanelTitleSup>
           </PanelTitle>
 
           <Link
@@ -44,8 +70,41 @@ export function Projects() {
       <CollapsibleList
         items={PROJECTS}
         max={4}
-        renderItem={(item) => <ProjectItem project={item} />}
+        renderItem={(item) => (
+          <ProjectItem
+            project={item}
+            isHighlighted={
+              !!selectedTech && projectMatchesTech(item, selectedTech)
+            }
+            isDimmed={
+              !!selectedTech && !projectMatchesTech(item, selectedTech)
+            }
+          />
+        )}
       />
     </Panel>
   )
+}
+
+function projectMatchesTech(
+  project: (typeof PROJECTS)[number],
+  tech: string
+) {
+  const normalizedTech = normalizeTech(tech)
+  if (!normalizedTech) return false
+
+  return [...project.skills, ...(project.coverSkills ?? [])].some((skill) => {
+    const normalizedSkill = normalizeTech(skill)
+    return (
+      normalizedSkill === normalizedTech ||
+      normalizedSkill.includes(normalizedTech) ||
+      normalizedTech.includes(normalizedSkill)
+    )
+  })
+}
+
+function normalizeTech(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "")
 }
