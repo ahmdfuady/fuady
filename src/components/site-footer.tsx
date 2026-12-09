@@ -19,7 +19,6 @@ import { brailleText } from "@/lib/braille"
 const INDEX_LINKS = [
   { title: "Home", href: "/" },
   ...MAIN_NAV,
-  { title: "LLMs.txt", href: "/llms.txt" },
 ]
 
 export async function SiteFooter() {

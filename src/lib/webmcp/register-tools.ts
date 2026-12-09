@@ -46,13 +46,13 @@ export function getPortfolioWebMCPTools(): WebMCPToolDefinition[] {
     {
       name: "search_projects",
       description:
-        "Search Firdaus Khotibul Zickrian's portfolio projects by keyword, technology, or category.",
+        `Search ${USER.displayName}'s portfolio projects by keyword, technology, or category.`,
       inputSchema: {
         type: "object",
         properties: {
           query: {
             type: "string",
-            description: "Keyword to search across project title, tagline, or technologies (e.g., 'machine learning', 'leadsup', 'solidity').",
+            description: "Keyword to search across project title, tagline, or technologies (e.g., 'KasbonKu', 'Odoo', 'React').",
           },
           category: {
             type: "string",
@@ -167,13 +167,13 @@ export function getPortfolioWebMCPTools(): WebMCPToolDefinition[] {
     {
       name: "get_profile_overview",
       description:
-        "Retrieve Firdaus Khotibul Zickrian's professional bio, academic record (UDINUS GPA 3.88), core skillset, awards, publications, and contact channels.",
+        `Retrieve ${USER.displayName}'s professional bio, education, core skillset, awards, publications, and contact channels.`,
       inputSchema: {
         type: "object",
         properties: {
           includeCertifications: {
             type: "boolean",
-            description: "Whether to include the full list of 30+ professional certifications (default: true).",
+            description: "Whether to include the professional certifications listed on the portfolio (default: true).",
           },
           includeAwards: {
             type: "boolean",
@@ -199,18 +199,14 @@ export function getPortfolioWebMCPTools(): WebMCPToolDefinition[] {
           phone: USER.phone,
           website: baseUrl,
           socialProfiles: {
-            github: "https://github.com/zickrian",
-            linkedin: "https://linkedin.com/in/firdauskhotibulzickrian/",
-            huggingface: "https://huggingface.co/zickrian",
-            medium: "https://medium.com/@zickriann",
+            github: USER.sameAs.find((profile) => profile.includes("github.com")) ?? null,
+            linkedin: USER.sameAs.find((profile) => profile.includes("linkedin.com")) ?? null,
           },
           education: {
-            institution: "Universitas Dian Nuswantoro (UDINUS)",
-            degree: "Bachelor of Computer Science (S.Kom)",
-            period: "2023 – Present (Expected Graduation: October 2027)",
-            gpa: "3.88 / 4.00",
-            creditsCompleted: "129 of 144 credits",
-            focusAreas: ["Machine Learning", "Data Analytics", "Predictive Analytics", "AI Systems"],
+            institution: "Universitas Cakrawala",
+            degree: "Bachelor of Science (S1) in Computer Science",
+            period: "2025 – 2029",
+            focusAreas: ["Software Engineering", "Frontend Development", "Data Science"],
           },
           bio: USER.bio,
           techStackSummary: techSummary,
@@ -245,7 +241,7 @@ export function getPortfolioWebMCPTools(): WebMCPToolDefinition[] {
     {
       name: "get_experiences",
       description:
-        "Retrieve chronological career history, internships (e.g. PT Custompedia Creative Group), leadership roles, and laboratory assistant positions.",
+        "Retrieve the portfolio owner's chronological work, teaching, and education history.",
       inputSchema: {
         type: "object",
         properties: {
@@ -283,7 +279,7 @@ export function getPortfolioWebMCPTools(): WebMCPToolDefinition[] {
     {
       name: "send_contact_message",
       description:
-        "Send an inquiry, collaboration proposal, or message directly to Firdaus Khotibul Zickrian via the verified portfolio mailer.",
+        `Send an inquiry, collaboration proposal, or message directly to ${USER.displayName} via the portfolio contact form.`,
       inputSchema: {
         type: "object",
         properties: {
@@ -331,7 +327,7 @@ export function getPortfolioWebMCPTools(): WebMCPToolDefinition[] {
 
           return {
             ok: true,
-            message: "Your message has been successfully sent to Firdaus Khotibul Zickrian.",
+            message: `Your message has been successfully sent to ${USER.displayName}.`,
           }
         } catch (err: unknown) {
           const errMsg = err instanceof Error ? err.message : "Network error while sending contact message."

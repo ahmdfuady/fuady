@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest"
 
+import { USER } from "@/features/portfolio/data/user"
+
 import { getPortfolioWebMCPTools, registerWebMCPTools } from "./register-tools"
 
 describe("WebMCP Tool Registration & Execution", () => {
@@ -30,7 +32,7 @@ describe("WebMCP Tool Registration & Execution", () => {
     expect(resAll.totalCount).toBeGreaterThan(0)
     expect(resAll.projects.length).toBeLessThanOrEqual(10)
 
-    const resQuery = (await searchTool.execute({ query: "machine learning" })) as {
+    const resQuery = (await searchTool.execute({ query: "React" })) as {
       totalCount: number
       projects: unknown[]
     }
@@ -40,13 +42,13 @@ describe("WebMCP Tool Registration & Execution", () => {
   it("executes get_project_details for valid and invalid slugs", async () => {
     const detailsTool = tools.find((t) => t.name === "get_project_details")!
 
-    const resValid = (await detailsTool.execute({ slug: "leadsup" })) as {
+    const resValid = (await detailsTool.execute({ slug: "kasbonku" })) as {
       id: string
       title: string
       role: string
     }
-    expect(resValid.id).toBe("leadsup")
-    expect(resValid.title).toContain("LeadsUp")
+    expect(resValid.id).toBe("kasbonku")
+    expect(resValid.title).toContain("KasbonKu")
 
     const resInvalid = (await detailsTool.execute({ slug: "nonexistent-slug-123" })) as {
       error: string
@@ -56,16 +58,16 @@ describe("WebMCP Tool Registration & Execution", () => {
     expect(resInvalid.availableProjectIds.length).toBeGreaterThan(0)
   })
 
-  it("executes get_profile_overview with GPA 3.88 and education details", async () => {
+  it("executes get_profile_overview with current profile and education details", async () => {
     const profileTool = tools.find((t) => t.name === "get_profile_overview")!
     const res = (await profileTool.execute({})) as {
       name: string
-      education: { gpa: string; institution: string }
+      education: { institution: string; period: string }
       techStackSummary: unknown[]
     }
-    expect(res.name).toBe("Firdaus Khotibul Zickrian")
-    expect(res.education.gpa).toContain("3.88")
-    expect(res.education.institution).toContain("Universitas Dian Nuswantoro")
+    expect(res.name).toBe(USER.displayName)
+    expect(res.education.institution).toBe("Universitas Cakrawala")
+    expect(res.education.period).toBe("2025 – 2029")
     expect(res.techStackSummary.length).toBeGreaterThan(0)
   })
 

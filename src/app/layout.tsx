@@ -22,7 +22,7 @@ const SpeedInsights =
       )
     : null
 
-const fallbackProfileTitle = `${USER.displayName} | AI & Machine Learning Engineer`
+const fallbackProfileTitle = `${USER.displayName} | ${USER.jobTitle}`
 const profileTitle = USER.seoTitle ?? fallbackProfileTitle
 const profileDescription = USER.seoDescription ?? USER.bio
 
@@ -63,8 +63,7 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
     alumniOf: [
       {
         "@type": "CollegeOrUniversity",
-        name: "Universitas Dian Nuswantoro",
-        url: "https://dinus.ac.id",
+        name: "Universitas Cakrawala",
       },
     ],
     worksFor: USER.jobs.map((job) => ({
@@ -213,12 +212,6 @@ export default function RootLayout({
           id="theme-color-bootstrap"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: themeColorBootstrap }}
-        />
-        <link
-          rel="alternate"
-          type="text/markdown"
-          href="/llms.txt"
-          title="LLMs.txt"
         />
         <link
           rel="preload"

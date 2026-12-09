@@ -7,14 +7,14 @@ import { SITE_INFO } from "@/config/site"
 import { createPageMetadata } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-const title = "AI & Software Project Gallery"
+const title = "Academic & Engineering Gallery"
 const description =
-  "A look at my AI projects, hackathons, technical events, and the software work behind them."
+  "A look at my Computer Science cohort at Cakrawala University, ERP implementation projects, and hands-on engineering experiences."
 const keywords = [
-  "Firdaus Khotibul Zickrian gallery",
-  "zickrian portfolio gallery",
-  "AI project showcase",
-  "machine learning project gallery",
+  "Ahmad Fuady gallery",
+  "ahmdfuady portfolio gallery",
+  "Universitas Cakrawala Computer Science",
+  "Odoo ERP internship gallery",
   "software engineering portfolio",
 ]
 
@@ -37,39 +37,22 @@ type GalleryItem = {
 
 const GALLERY_ITEMS: GalleryItem[] = [
   {
-    src: "/image/basee.webp",
-    title: "Base Realms Hackathon Showcase",
+    src: "/image/odoo-internship.jpeg",
+    title: "Odoo ERP Implementation & Internship",
     date: "2025",
-    description:
-      "On-stage presentation and live gameplay demonstration of Base Realms at the Coinbase Hackathon Indonesia 2025, introducing an onchain RPG with seamless QR onboarding.",
-    highlight: "Top 5 Finalist · Coinbase Hackathon",
-  },
-  {
-    src: "https://res.cloudinary.com/dujp9ydkx/video/upload/WhatsApp_Video_2026-05-11_at_13.12.10_pmvmgx",
-    title: "FIK Preneur Week · Udinus",
-    date: "2024",
-    type: "video",
-    description:
-      "Project pitching and technology showcase session at FIK Preneur Week (Venture Ignition), presenting student-built digital product innovation at Universitas Dian Nuswantoro.",
-    highlight: "Venture Ignition · Pitching Showcase",
-  },
-  {
-    src: "/image/picture1.webp",
-    title: "Tech Sharing for High School Students",
-    date: "2024",
     aspect: "wide",
     description:
-      "Interactive tech sharing and mentoring session with high school students, introducing modern software engineering, AI tooling, and future career pathways in technology.",
-    highlight: "Mentorship & Tech Education",
+      "Collaborating with the team during my Assistant Functional ERP (Odoo) internship at PT Ctech ERP Indonesia, configuring end-to-end business workflows and retail/POS operations.",
+    highlight: "PT Ctech ERP Indonesia · Functional ERP",
   },
   {
-    src: "/image/btng.webp",
-    title: "BTNG: Mobile Development Course",
-    date: "2024",
+    src: "/image/kampus.jpeg",
+    title: "Computer Science Cohort · Universitas Cakrawala",
+    date: "2026",
     aspect: "wide",
     description:
-      "Completing the intensive Basic Training for Next Generation (BTNG) mobile development track, focusing on hands-on application building and collaborative engineering.",
-    highlight: "Basic Training for Next Generation · Mobile Dev",
+      "Together with fellow Computer Science students at Universitas Cakrawala in Jakarta, building collaborative software engineering, data science, and UI/UX design projects.",
+    highlight: "S1 Computer Science · Universitas Cakrawala",
   },
 ]
 
@@ -92,10 +75,6 @@ function getGalleryJsonLd() {
         ? item.src
         : `${SITE_INFO.url}${item.src}`,
       uploadDate: item.date,
-      thumbnailUrl:
-        item.type === "video"
-          ? `${SITE_INFO.url}/image/btng-poster-v1.webp`
-          : undefined,
     })),
   }
 }

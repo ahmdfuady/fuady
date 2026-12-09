@@ -332,7 +332,7 @@ function buildSenderHtml(payload: ContactPayload) {
       <a href="https://wa.me/62895635137292" class="icon-link" title="WhatsApp">
         <img src="https://img.icons8.com/ios-filled/100/71717a/whatsapp--v1.png" alt="WhatsApp" width="24" height="24" />
       </a>
-      <a href="https://linkedin.com/in/firdauskhotibulzickrian/" class="icon-link" title="LinkedIn">
+      <a href="https://www.linkedin.com/in/ahmad-fuady-0710552b8/" class="icon-link" title="LinkedIn">
         <img src="https://img.icons8.com/ios-filled/100/71717a/linkedin.png" alt="LinkedIn" width="24" height="24" />
       </a>
     </div>
@@ -399,6 +399,15 @@ export async function POST(req: Request) {
       )
     }
 
+    const fromEmail = process.env.RESEND_FROM_EMAIL?.trim()
+    if (!fromEmail) {
+      console.error("Contact API Error: RESEND_FROM_EMAIL is not configured.")
+      return NextResponse.json(
+        { error: "Email service is not configured." },
+        { status: 500 }
+      )
+    }
+
     const resend = getResendClient()
     const payload: ContactPayload = {
       senderName,
@@ -410,14 +419,14 @@ export async function POST(req: Request) {
     // Send both emails concurrently
     const [ownerResult, senderResult] = await Promise.allSettled([
       resend.emails.send({
-        from: `${USER.displayName} Portfolio <hello@zickrian.dev>`,
+        from: `${USER.displayName} Portfolio <${fromEmail}>`,
         to: [OWNER_EMAIL],
         replyTo: senderEmail,
         subject: `[Contact] ${subject} - from ${senderName}`,
         html: buildOwnerHtml(payload),
       }),
       resend.emails.send({
-        from: `${USER.displayName} <hello@zickrian.dev>`,
+        from: `${USER.displayName} <${fromEmail}>`,
         to: [senderEmail],
         subject: `Message received! – ${USER.displayName}`,
         html: buildSenderHtml(payload),

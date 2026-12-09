@@ -15,8 +15,7 @@ import type { SocialLink } from "@/features/portfolio/types/social-links"
  *
  * Every network gets its own card rather than one template wearing different
  * logos: GitHub is its calendar, LinkedIn a business card, Discord its profile
- * popout, Medium an editorial standfirst, Hugging Face a model-card header, and
- * email an actual airmail envelope.
+ * popout, and email an actual airmail envelope.
  *
  * Deliberately a client component that renders its own list and triggers. The
  * alternative - a server component handing `<a>` elements to
@@ -167,8 +166,6 @@ function CardBody({
       return <LinkedInCard icon={link.icon} />
     case "Discord":
       return <DiscordCard handle={handleFor(link)} icon={link.icon} />
-    case "Medium":
-      return <MediumCard handle={handleFor(link)} icon={link.icon} />
     default:
       return <HuggingFaceCard handle={handleFor(link)} icon={link.icon} />
   }
@@ -182,7 +179,7 @@ function GitHubCard({
   data: GitHubSocialCard | null
   icon: React.ReactNode
 }) {
-  if (!data) return <PlainCard handle="@zickrian" icon={icon} />
+  if (!data) return <PlainCard handle={`@${USER.username}`} icon={icon} />
 
   const width = data.weeks * (BLOCK + GAP) - GAP
   const height = ROWS * (BLOCK + GAP) - GAP
@@ -316,30 +313,6 @@ function DiscordCard({
   )
 }
 
-/** Medium is editorial: a rule, a standfirst, a byline. Already monochrome. */
-function MediumCard({
-  handle,
-  icon,
-}: {
-  handle: string
-  icon: React.ReactNode
-}) {
-  return (
-    <div className="flex flex-col gap-2 animate-card-content">
-      <div className="flex items-center justify-between border-b border-line pb-2">
-        <Kicker>Writing</Kicker>
-        <Glyph icon={icon} />
-      </div>
-      <p className="text-sm/relaxed text-pretty text-foreground italic">
-        “{USER.seoDescription}”
-      </p>
-      <span className="font-mono text-[0.6875rem] tracking-[0.02em] text-muted-foreground">
-        {handle}
-      </span>
-    </div>
-  )
-}
-
 /**
  * Hugging Face is a model card: a mono header strip over a spec line. The strip
  * is the page's own muted surface; the yellow is left to the glyph alone.
@@ -449,7 +422,7 @@ function EnvelopeCard({ address }: { address: string }) {
   )
 }
 
-/** "https://github.com/zickrian" → "@zickrian"; falls back to the host. */
+/** Converts a profile URL into its @handle, falling back to the host. */
 function handleFor(link: SocialLink) {
   try {
     const url = new URL(link.href)

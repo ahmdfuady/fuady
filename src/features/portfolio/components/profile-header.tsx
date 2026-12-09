@@ -1,6 +1,6 @@
 "use client"
 
-import { BriefcaseBusiness, Globe2, MapPin } from "lucide-react"
+import { BriefcaseBusiness, MapPin } from "lucide-react"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
 

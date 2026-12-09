@@ -5,10 +5,9 @@ import Link from "next/link"
 import { useIntentPrefetch } from "@/hooks/use-intent-prefetch"
 import { useTranslation } from "@/lib/i18n/use-translation"
 
-const INDEX_LABEL_KEYS: Record<string, "home" | "projects" | "blog" | "gallery"> = {
+const INDEX_LABEL_KEYS: Record<string, "home" | "projects" | "gallery"> = {
   "/": "home",
   "/projects": "projects",
-  "/blog": "blog",
   "/gallery": "gallery",
 }
 

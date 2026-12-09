@@ -58,19 +58,13 @@ export const USER: User = {
   timeZone: "Asia/Jakarta",
 
   keywords: [
-    "Firdaus Khotibul Zickrian",
-    "zickrian",
-    "Firdaus Khotibul Zickrian portfolio",
-    "zickrian portfolio",
-    "AI engineer Indonesia",
-    "machine learning engineer Indonesia",
-    "AI and machine learning",
-    "full stack developer",
-    "data products",
-    "MLOps",
-    "computer vision",
-    "AI portfolio",
-    "machine learning portfolio",
+    "Ahmad Fuady",
+    "Ahmad Fuady portfolio",
+    "Computer Science student Indonesia",
+    "Front-End Developer",
+    "ERP Analyst",
+    "Odoo ERP",
+    "Web Application Developer",
   ],
 
   // Full ISO 8601 datetimes: Schema.org dateCreated/dateModified expect a
