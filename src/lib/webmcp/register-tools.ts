@@ -122,7 +122,7 @@ export function getPortfolioWebMCPTools(): WebMCPToolDefinition[] {
         properties: {
           slug: {
             type: "string",
-            description: "Project slug or ID (e.g., 'leadsup', 'naratioai', 'custora', 'base-realms', 'machine-learning-system', 'polsekrembang', 'lostandfound').",
+            description: "Project slug or ID (e.g., 'kasbonku', 'mechanic-pro-erp', 'sehatri', 'educycle', 'spotify-social-redesign').",
           },
         },
         required: ["slug"],
