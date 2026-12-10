@@ -259,7 +259,7 @@ export const PROJECTS: Project[] = [
     seoDescription:
       "EduCycle is a React, Next.js, and Tailwind CSS web platform for donating and distributing pre-loved educational goods.",
     year: "2025",
-    image: "/projects/educycle.png",
+    image: "/projects/EduCycle.png",
     period: { start: "2025" },
     link: "https://www.figma.com/proto/eTNpvKYNL2hOTvNIzhgX2F/Prototype?node-id=163-32861&starting-point-node-id=163%3A32861&t=E4DOim391SUp5E9Y-1",
     links: {
