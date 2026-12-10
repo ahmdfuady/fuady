@@ -247,7 +247,7 @@ export const PROJECTS: Project[] = [
     collaboration: COLLABORATION.sehatri,
   },
   {
-    id: "educycle",
+    id: "EduCycle",
     title: "EduCycle - Circular Economy Educational Donation Platform",
     seoTitle: "EduCycle - Educational Donation Platform | Ahmad Fuady",
     category: "Web Application",
